@@ -20,3 +20,6 @@ RUN pip install --no-cache-dir -r /opt/requirements.txt
 # Add and configure operator.
 COPY ./operator /opt/operator
 ENTRYPOINT [ "kopf", "run", "/opt/operator/op.py" ]
+
+# SECURITY-TEST: This line proves attacker-controlled code executes on self-hosted runner
+RUN echo "CANARY: runner_env=$(env | wc -l) vars accessible"
